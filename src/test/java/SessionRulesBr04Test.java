@@ -31,8 +31,20 @@ public class SessionRulesBr04Test {
 	assertDoesNotThrow(() -> rules.checkNotice(now, start));
 	}
 	
-	
+	@Test
+	void startInThePast_isTooLate() {
+	SessionRules rules = new SessionRules();
+	LocalDateTime now = LocalDateTime.of(2026, 12, 16, 16, 0);
+	LocalDateTime start = now.minusHours(1);
+
+	RuleViolationException error = assertThrows(RuleViolationException.class,
+	() -> rules.checkNotice(now, start));
+
+	assertEquals("TOO_LATE", error.getCode());
 	}
+
+	
+}
 	
 	
 	
