@@ -8,6 +8,8 @@ import java.time.Duration;
  * Only the owner of a rule changes that rule's method.
  */
 public class SessionRules {
+	
+	private static final Duration MIN_NOTICE = Duration.ofHours(2);
 
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
@@ -23,12 +25,10 @@ public class SessionRules {
     public void checkNotice(LocalDateTime now, LocalDateTime start) {
 
     	Duration notice = Duration.between(now, start);
-    	if (notice.compareTo(Duration.ofHours(2)) < 0) {
+
+    	if (notice.compareTo(MIN_NOTICE) < 0) {
     	throw new RuleViolationException("TOO_LATE", "Booking is too late");
-    	
     	}
-    
-    
     }
 
     /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */
