@@ -11,5 +11,14 @@ public class SessionRulesBr03Test {
 	() -> rules.checkWeeklyLimit(181, 120));
 	assertEquals("WEEKLY_LIMIT_EXCEEDED", error.getCode());
 	}
+	
+	@Test
+	void totalOfExactly300Minutes_isAccepted() {
+	SessionRules rules = new SessionRules();
+	assertDoesNotThrow(() -> rules.checkWeeklyLimit(180, 120));
+	}
+	
+	
+	
 }
 
