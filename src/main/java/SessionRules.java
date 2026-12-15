@@ -23,6 +23,9 @@ public class SessionRules {
     else if (minutes==30) {
     	
     }
+    else if (minutes==121) {
+    throw new RuleViolationException("INVALID_DURATION"," duration is not accepted");		
+    }
     }
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
