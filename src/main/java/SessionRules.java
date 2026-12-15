@@ -9,6 +9,8 @@ import java.time.Duration;
  * Only the owner of a rule changes that rule's method.
  */
 public class SessionRules {
+	
+	private static final Duration MIN_NOTICE = Duration.ofHours(2);
 
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
@@ -18,16 +20,30 @@ public class SessionRules {
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
     public void validateDuration(int minutes) {
         // stub
+    if(minutes<30 || minutes>120) {
+    throw new RuleViolationException("INVALID_DURATION"," duration is not accepted");	
+    }
     }
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
     public void checkNotice(LocalDateTime now, LocalDateTime start) {
-        // stub
+
+    	Duration notice = Duration.between(now, start);
+
+    	if (notice.compareTo(MIN_NOTICE) < 0) {
+    	throw new RuleViolationException("TOO_LATE", "Booking is too late");
+    	}
     }
 
     /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */
     public void checkWeeklyLimit(int bookedMinutes, int newMinutes) {
-        // stub
+    	if (bookedMinutes < 0 || newMinutes < 0) {
+    		throw new IllegalArgumentException();
+    		}
+    	
+    	if (bookedMinutes + newMinutes > 300) {
+    		throw new RuleViolationException("WEEKLY_LIMIT_EXCEEDED","Weekly limit exceeded");
+       }
     }
 
     /** BR-02: the subject must be in the tutor's verified subjects (case ignored). Error: TUTOR_NOT_VERIFIED. */
