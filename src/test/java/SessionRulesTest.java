@@ -36,6 +36,18 @@ class SessionRulesTest {
     assertFalse(result, "Cancelling 5 hours before start should not be late");
     }
 
-    
+    @Test
+    void cancelThreeHours59MinutesBeforeStart_isLate() {
+    // Arrange
+    SessionRules rules = new SessionRules();
+    LocalDateTime start = LocalDateTime.of(2026, 12, 16, 16, 0);
+    LocalDateTime now = start.minusMinutes(239);
+
+    // Act
+    boolean result = rules.isLateCancellation(now, start);
+
+    // Assert
+    assertTrue(result, "Cancelling 3 hours and 59 minutes before start should be late");
+    }
     
 }
