@@ -7,8 +7,7 @@ public class SessionRulesBr03Test {
 	@Test
 	void totalOf301Minutes_isRejected() {
 	SessionRules rules = new SessionRules();
-	RuleViolationException error = assertThrows(RuleViolationException.class,
-	() -> rules.checkWeeklyLimit(181, 120));
+	RuleViolationException error = assertThrows(RuleViolationException.class,() -> rules.checkWeeklyLimit(181, 120));
 	assertEquals("WEEKLY_LIMIT_EXCEEDED", error.getCode());
 	}
 	
@@ -23,6 +22,17 @@ public class SessionRulesBr03Test {
 	SessionRules rules = new SessionRules();
 	assertDoesNotThrow(() -> rules.checkWeeklyLimit(0, 120));
 	}
+	
+	@Test
+	void negativeMinutes_throwIllegalArgument() {
+	SessionRules rules = new SessionRules();
+	assertThrows(IllegalArgumentException.class,() -> rules.checkWeeklyLimit(-1, 120));
+	assertThrows(IllegalArgumentException.class,() -> rules.checkWeeklyLimit(0, -1));
+	}
+	
+	
+	
+	
 	
 }
 
