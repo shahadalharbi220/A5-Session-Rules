@@ -17,14 +17,8 @@ public class SessionRules {
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
     public void validateDuration(int minutes) {
         // stub
-    if(minutes==29) {
+    if(minutes<30 || minutes>120) {
     throw new RuleViolationException("INVALID_DURATION"," duration is not accepted");	
-    }
-    else if (minutes==30) {
-    	
-    }
-    else if (minutes==121) {
-    throw new RuleViolationException("INVALID_DURATION"," duration is not accepted");		
     }
     }
 
