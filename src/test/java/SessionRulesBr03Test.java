@@ -18,7 +18,11 @@ public class SessionRulesBr03Test {
 	assertDoesNotThrow(() -> rules.checkWeeklyLimit(180, 120));
 	}
 	
-	
+	@Test
+	void firstBookingOf120Minutes_isAccepted() {
+	SessionRules rules = new SessionRules();
+	assertDoesNotThrow(() -> rules.checkWeeklyLimit(0, 120));
+	}
 	
 }
 
