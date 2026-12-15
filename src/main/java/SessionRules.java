@@ -31,7 +31,15 @@ public class SessionRules {
 
     /** BR-02: the subject must be in the tutor's verified subjects (case ignored). Error: TUTOR_NOT_VERIFIED. */
     public void checkTutorVerified(Set<String> verifiedSubjects, String subject) {
-        // stub
+        if (subject == null || subject.isEmpty()) {
+            throw new IllegalArgumentException("Subject must not be empty");
+        }
+        for (String s : verifiedSubjects) {
+            if (s.equalsIgnoreCase(subject)) {
+                return;
+            }
+        }
+        throw new RuleViolationException("TUTOR_NOT_VERIFIED", "Tutor is not verified for " + subject);
     }
 
     /** BR-01: the new session must not overlap a confirmed session. Error: SESSION_CONFLICT. */
