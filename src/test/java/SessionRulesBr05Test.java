@@ -10,6 +10,10 @@ RuleViolationException error=assertThrows(RuleViolationException.class,
 assertEquals("INVALID_DURATION" ,error.getCode());	
 	
 }
+ @Test
+ void duration30Minutes_isAccepted() {
+ SessionRules rules = new SessionRules()	;
+assertDoesNotThrow(()->rules.validateDuration(30));		
 	
-	
+}
 }
